@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "rivalbots",
+  "version": "${version}",
+  "name": "Rival Bots",
+  "description": "6 rival bots with honest mining, enchanting, potions and adaptive PvP",
+  "authors": ["Player"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.example.rivalbots.RivalBotsMod"
+    ],
+    "client": [
+      "com.example.rivalbots.RivalBotsClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "~1.20.1",
+    "java": ">=17",
+    "fabric-api": "*"
+  }
+}
