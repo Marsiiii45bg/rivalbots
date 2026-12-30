@@ -13,21 +13,26 @@ public class RivalBotsClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        EntityRendererRegistry.register(RivalBotsMod.RIVAL_BOT, ctx -> {
-            BipedEntityRenderer<RivalBotEntity, BipedEntityModel<RivalBotEntity>> renderer =
-                new BipedEntityRenderer<>(ctx, new BipedEntityModel<>(ctx.getPart(EntityModelLayers.PLAYER)), 0.5f) {
-                    @Override
-                    public Identifier getTexture(RivalBotEntity entity) {
-                        return STEVE_TEXTURE;
-                    }
-                };
-            renderer.addFeature(new ArmorFeatureRenderer<>(
-                renderer,
-                new BipedEntityModel<>(ctx.getPart(EntityModelLayers.PLAYER_INNER_ARMOR)),
-                new BipedEntityModel<>(ctx.getPart(EntityModelLayers.PLAYER_OUTER_ARMOR)),
-                ctx.getModelManager()
-            ));
-            return renderer;
-        });
+        EntityRendererRegistry.register(RivalBotsMod.RIVAL_BOT, ctx ->
+            new BipedEntityRenderer<RivalBotEntity, BipedEntityModel<RivalBotEntity>>(
+                ctx,
+                new BipedEntityModel<>(ctx.getPart(EntityModelLayers.PLAYER)),
+                0.5f
+            ) {
+                {
+                    this.addFeature(new ArmorFeatureRenderer<>(
+                        this,
+                        new BipedEntityModel<>(ctx.getPart(EntityModelLayers.PLAYER_INNER_ARMOR)),
+                        new BipedEntityModel<>(ctx.getPart(EntityModelLayers.PLAYER_OUTER_ARMOR)),
+                        ctx.getModelManager()
+                    ));
+                }
+
+                @Override
+                public Identifier getTexture(RivalBotEntity entity) {
+                    return STEVE_TEXTURE;
+                }
+            }
+        );
     }
 }
